@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我選的是吹風機：三輪整理｜W10 動畫簡報</title>
+<link rel="stylesheet" href="reveal/dist/reveal.css">
+<style>
+  :root{
+    --paper:#EDF0F1; --ink:#171021; --purple:#6B4EFF; --purple-d:#4B32D6;
+    --pink:#FF4F9A; --lime:#C9FF4D; --panel:#FFFFFF; --dim:#4B3D5C;
+  }
+  html,body{ background:var(--paper); margin:0; }
+  .reveal{ font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); }
+  .reveal .slides > section.pg{
+    width:1600px; height:900px; box-sizing:border-box;
+    padding:52px 100px 40px; background:var(--paper); text-align:left;
+    display:flex !important; flex-direction:column; overflow:hidden;
+  }
+
+  .hd{ position:relative; z-index:5; display:flex; justify-content:space-between; align-items:center;
+       gap:24px; flex:0 0 auto; }
+  .badge{ background:var(--ink); color:var(--lime); font-size:34px; font-weight:800;
+          letter-spacing:.14em; padding:12px 28px 14px; border-radius:999px; transform:rotate(-2deg); }
+  .pno{ background:#fff; border:4px solid var(--ink); font-size:34px; font-weight:800;
+        letter-spacing:.08em; padding:8px 22px 10px; border-radius:999px;
+        transform:rotate(2deg); box-shadow:6px 6px 0 var(--ink); white-space:nowrap; }
+
+  .main{ position:relative; z-index:3; flex:1 1 auto; display:flex; flex-direction:column;
+         justify-content:center; min-height:0; }
+  .ft{ position:relative; z-index:5; flex:0 0 auto; border-top:3px solid var(--ink);
+       padding-top:12px; display:flex; justify-content:space-between;
+       font-size:30px; color:var(--dim); font-weight:600; }
+
+  h1.t{ font-size:76px; line-height:1.1; font-weight:900; letter-spacing:-.02em; margin:0; }
+  .hero{ font-size:112px; line-height:1.08; font-weight:900; letter-spacing:-.04em; margin:0; }
+  .mark{ background:var(--purple); color:#fff; border-radius:12px; padding:0 .08em;
+         display:inline-block; transform:rotate(-1.5deg); box-shadow:8px 8px 0 var(--ink); }
+  .lbl{ display:inline-block; margin:0; font-size:34px; font-weight:800; letter-spacing:.04em;
+        background:var(--lime); border:4px solid var(--ink); border-radius:999px;
+        padding:4px 22px 7px; transform:rotate(-1deg); box-shadow:4px 4px 0 var(--ink); }
+
+  .who{ font-size:46px; line-height:1.45; margin:0; font-weight:600; }
+  .why{ font-size:42px; line-height:1.5; margin:0; }
+  .hl{ background:linear-gradient(transparent 58%, var(--lime) 58%); font-weight:800; }
+  .hl-p{ background:linear-gradient(transparent 58%, rgba(107,78,255,.25) 58%); font-weight:800; }
+  .dimtxt{ color:var(--dim); }
+
+  .art{ width:520px; flex:0 0 auto; }
+  .art svg{ width:100%; height:auto; display:block; overflow:visible; }
+
+  .card{ background:var(--panel); border:4px solid var(--ink); border-radius:22px;
+         box-shadow:7px 7px 0 var(--ink); padding:18px 24px; box-sizing:border-box; }
+  .quote{ font-size:52px; line-height:1.4; font-weight:800; margin:0; }
+  .quote.sm{ font-size:42px; line-height:1.45; font-weight:700; margin:0; }
+  .rule{ height:3px; background:var(--ink); opacity:.18; border:0; margin:24px 0; }
+
+  .board{ display:grid; gap:18px; }
+  .board.row4{ grid-template-columns:repeat(4,1fr); }
+  .board.col2{ grid-template-columns:repeat(2,1fr); }
+  .panel{ position:relative; background:#fff; border:4px solid var(--ink); border-radius:18px;
+          padding:14px 10px; display:flex; flex-direction:column; align-items:center;
+          justify-content:center; gap:8px; box-sizing:border-box; box-shadow:5px 5px 0 var(--ink); }
+  .panel .pn{ position:absolute; top:4px; left:12px; font-size:30px; font-weight:900; color:var(--purple); }
+  .panel .pl{ font-size:32px; line-height:1.25; margin:0; text-align:center; font-weight:700; }
+  .panel .ic{ width:56px; height:56px; }
+  .stamp{ position:absolute; right:6px; top:8px; border:4px solid var(--pink); color:var(--pink);
+          background:rgba(255,255,255,.96); font-size:32px; font-weight:900; letter-spacing:.08em;
+          padding:0 8px 2px; transform:rotate(-10deg); white-space:nowrap; }
+  .dim .panel{ opacity:.28; transition:opacity .4s ease; }
+  .dim .panel.lit{ opacity:1; }
+
+  .roles{ display:flex; flex-direction:column; gap:16px; }
+  .role{ display:grid; grid-template-columns:150px 1fr; gap:20px; align-items:start; }
+  .role .rn{ font-size:36px; font-weight:900; color:var(--purple); }
+  .role .rt{ font-size:34px; line-height:1.35; margin:0; font-weight:700; }
+  .role .re{ font-size:30px; line-height:1.3; margin:2px 0 0; color:var(--dim); }
+
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .k{ display:inline-block; font-size:32px; font-weight:900; background:var(--pink); color:#fff;
+      border-radius:6px; padding:0 10px 2px; margin:0 0 4px; transform:rotate(-.8deg); }
+  .v{ font-size:33px; line-height:1.4; margin:0; font-weight:600; }
+  .next{ border-top:3px solid var(--ink); padding-top:10px; margin-top:10px; }
+
+  .cluster{ display:flex; gap:18px; justify-content:space-between; }
+  .qcard{ flex:1; background:#fff; border:4px solid var(--ink); border-radius:20px;
+          box-shadow:6px 6px 0 var(--ink); padding:14px 18px; font-size:32px; line-height:1.35; font-weight:800; }
+  .down{ text-align:center; font-size:38px; color:var(--purple); margin:10px 0; }
+  .footnote{ font-size:28px; color:var(--dim); margin:0; }
+
+  .blob{ position:absolute; border:5px solid var(--ink); z-index:0; pointer-events:none; }
+  .blob.b1{ width:260px; height:260px; border-radius:48% 52% 60% 40% / 55% 42% 58% 45%;
+            background:rgba(107,78,255,.18); right:-90px; top:-90px; transform:rotate(-12deg); }
+  .ring{ position:absolute; width:240px; height:240px; border:4px solid var(--purple);
+         border-radius:50%; right:60px; top:40px; opacity:.18; z-index:0; }
+
+  /* ---- 第 2 頁 ---- */
+  .ask{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .assume-wrap{ position:relative; display:inline-block; margin-top:22px; }
+  .assume{ font-size:92px; line-height:1.15; font-weight:900; letter-spacing:-.02em; margin:0; }
+  .slash{ position:absolute; left:-2%; top:54%; height:13px; width:0; display:block;
+          background:var(--pink); border-radius:8px; transform:rotate(-2.5deg);
+          transition:width .5s ease; }
+  .slash.visible{ width:104%; }
+  .said{ position:relative; }
+  .lbl.pink{ background:var(--pink); color:#fff; }
+  .said .quote{ margin:22px 0 0; font-size:60px; line-height:1.35; }
+  .stamp2{ position:absolute; right:-26px; bottom:-112px; z-index:6;
+           border:5px solid var(--pink); color:var(--pink); background:#fff;
+           font-size:38px; font-weight:900; letter-spacing:.12em;
+           padding:4px 16px 8px; border-radius:10px; transform:rotate(-7deg);
+           box-shadow:6px 6px 0 var(--ink); }
+
+  /* ---- 第 3 頁 ---- */
+  .two3{ display:grid; grid-template-columns:1.06fr 1fr; gap:56px; align-items:center; }
+  .photo3{ position:relative; background:#fff; border:4px solid var(--ink);
+           border-radius:18px; box-shadow:8px 8px 0 var(--ink); }
+  .photo3 img{ display:block; width:100%; height:auto; border-radius:13px; }
+  .stamp3{ display:inline-block; margin-top:26px;
+           border:6px solid var(--pink); color:var(--pink); background:rgba(255,255,255,.96);
+           font-size:44px; font-weight:900; letter-spacing:.14em;
+           padding:6px 18px 10px; border-radius:12px; transform:rotate(-8deg);
+           box-shadow:7px 7px 0 var(--ink); }
+  .idea{ font-size:40px; line-height:1.4; font-weight:800; margin:10px 0 0; }
+  .cap{ font-size:36px; line-height:1.4; color:var(--dim); margin:16px 0 0; font-weight:600; }
+
+  /* ---- 第 4 頁 ---- */
+  .two4{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .grid4{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .cell{ background:#fff; border:3px solid var(--ink); border-radius:12px;
+         box-shadow:5px 5px 0 var(--ink); overflow:hidden; }
+  .cell img{ display:block; width:100%; height:auto; }
+  .cell.hot{ border-color:var(--pink); box-shadow:5px 5px 0 var(--pink); }
+  .q4{ font-size:46px; line-height:1.45; font-weight:800; margin:18px 0 0; }
+  .diff4{ margin-top:42px; }
+
+  /* ---- 第 5 頁 ---- */
+  .q3row{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .qcard{ background:#fff; border:3px solid var(--ink); border-radius:14px;
+          box-shadow:5px 5px 0 var(--ink); padding:10px 10px 12px; }
+  .qcard .qn{ display:inline-block; font-size:32px; font-weight:900; letter-spacing:.08em;
+              color:var(--purple); margin:0 0 2px; }
+  .qcard p{ font-size:36px; line-height:1.35; font-weight:700; margin:0; }
+  .ins{ background:#fff; border:4px solid var(--ink); border-radius:18px;
+        box-shadow:7px 7px 0 var(--ink); padding:14px 22px 16px; margin-top:18px; }
+  .ins p{ font-size:38px; line-height:1.4; font-weight:800; margin:8px 0 0; }
+  .hmw{ background:var(--purple); color:#fff; border:4px solid var(--ink);
+        border-radius:18px; box-shadow:7px 7px 0 var(--ink);
+        padding:12px 22px 14px; margin-top:18px; }
+  .hmw p{ font-size:36px; line-height:1.4; font-weight:800; margin:0; }
+
+  /* ---- 第 6 頁 ---- */
+  .roles{ display:flex; flex-direction:column; gap:16px; }
+  .rrow{ display:grid; grid-template-columns:190px 1fr; gap:26px; align-items:center;
+         background:#fff; border:3px solid var(--ink); border-radius:16px;
+         box-shadow:5px 5px 0 var(--ink); padding:12px 22px 14px; }
+  .rname{ font-size:40px; font-weight:900; color:var(--purple); line-height:1.15; }
+  .rbody p{ font-size:42px; line-height:1.45; font-weight:800; margin:0; }
+  .rbody .ev{ font-size:36px; font-weight:600; color:var(--dim); margin-top:2px; }
+
+  /* ---- 第 7 頁 ---- */
+  .two7{ display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center; }
+  .grid7{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .cell7{ background:#fff; border:3px solid var(--ink); border-radius:10px;
+          box-shadow:4px 4px 0 var(--ink); overflow:hidden; height:170px; }
+  .cell7 img{ display:block; width:100%; height:170px; object-fit:contain; }
+  .cell7.new{ border-color:var(--pink); box-shadow:4px 4px 0 var(--pink); }
+  .newbody{ height:152px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+  .newbody .n2{ font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:var(--ink); }
+  .reason{ font-size:40px; line-height:1.4; font-weight:800; margin:18px 0 0; }
+  .step{ margin-top:26px; }
+
+  /* 檢查用：網址加 ?all 時，把所有 fragment 先顯示出來 */
+  html.show-all .fragment{ opacity:1 !important; visibility:visible !important; transform:none !important; }
+  html.show-all .slash{ width:104% !important; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1 -->
+  <section class="pg">
+    <div class="blob b1"></div>
+    <div class="ring"></div>
+
+    <div class="hd">
+      <div class="badge">01　起點</div>
+      <div class="pno">1 / 7</div>
+    </div>
+
+    <div class="main">
+      <div style="display:flex; gap:64px; align-items:center;">
+        <div class="art fragment" data-fragment-index="0" aria-hidden="true">
+          <svg viewBox="0 0 520 520" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="270" cy="502" rx="150" ry="15" fill="rgba(23,16,33,.12)" stroke="none"/>
+            <g transform="rotate(-6 270 330)">
+              <path d="M46 220 Q22 232 8 252" stroke="#6B4EFF" stroke-width="8" opacity=".55"/>
+              <path d="M50 260 Q24 270 12 288" stroke="#6B4EFF" stroke-width="8" opacity=".38"/>
+              <path d="M58 300 Q36 308 24 320" stroke="#6B4EFF" stroke-width="8" opacity=".25"/>
+
+              <path d="M276 282 L276 444 Q276 500 322 500 L340 500 Q386 500 386 444 L386 282"
+                    fill="#6B4EFF" stroke="#171021" stroke-width="9"/>
+              <rect x="120" y="170" width="300" height="140" rx="70"
+                    fill="#FFFFFF" stroke="#171021" stroke-width="9"/>
+              <path d="M120 194 L68 176 L68 304 L120 286 Z"
+                    fill="#C9FF4D" stroke="#171021" stroke-width="9"/>
+              <ellipse cx="68" cy="240" rx="13" ry="58" fill="#FFFFFF" stroke="#171021" stroke-width="8"/>
+              <rect x="300" y="188" width="96" height="18" rx="9" fill="#6B4EFF" opacity=".45"/>
+              <circle cx="331" cy="372" r="20" fill="#FF4F9A" stroke="#171021" stroke-width="8"/>
+              <path d="M386 476 Q438 500 486 482" stroke="#171021" stroke-width="8"/>
+            </g>
+            <circle cx="170" cy="236" r="7" fill="#6B4EFF"/>
+          </svg>
+        </div>
+
+        <div style="flex:1; min-width:0;">
+          <h1 class="hero fragment" data-fragment-index="1">我選的是<br><span class="mark">吹風機</span></h1>
+
+          <p class="why fragment" data-fragment-index="2" style="margin-top:34px;">
+            <span class="hl">天天需要，天天都用</span>。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出吹風機，再出「我選的是吹風機」，最後出理由。
+      身分（地表最強那間 AI 公司前瞻應用中心的主管）他要求畫面上不要，上台時口頭講就好；手冊第 98 行要這一句，講的時候照全名講。
+      理由他改成自己的說法「天天需要，天天都用」；原本 W7 主管報告 二 寫的是「因為電鍋不常用，吹風機每天用」，上台若被問為什麼是這台，把電鍋那句補上。
+      資料夾裡沒有吹風機的照片，這一頁的吹風機是畫的，不是照片。
+    </aside>
+  </section>
+
+  <!-- 2 -->
+  <section class="pg">
+    <div class="blob b1"></div>
+
+    <div class="hd">
+      <div class="badge">02　第一輪</div>
+      <div class="pno">2 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="ask">
+        <div>
+          <span class="lbl">我原本以為</span>
+          <div class="assume-wrap">
+            <p class="assume">會順順的吹完</p>
+            <span class="slash fragment" data-fragment-index="1" aria-hidden="true"></span>
+            <span class="stamp2 fragment" data-fragment-index="1">被推翻</span>
+          </div>
+        </div>
+
+        <div class="said fragment" data-fragment-index="0">
+          <span class="lbl pink">小安說的</span>
+          <p class="quote">「吹到一半它突然<br>自己停掉，燙得要命」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出小安的原話，再把左邊「會順順的吹完」劃掉，最後蓋「被推翻」。
+      原話出處：W7 設計開發報告 一「經過：晚上洗完澡的時候啊，在房間吹的。吹到一半它突然自己停掉，燙得要命」。
+      「會順順的吹完」出處：同一頁「跟原本以為的不一樣的地方：會順順的吹完」。
+      她還有一句沒說出口的擔心「怕它哪天突然起火」，這頁沒放，老師問「差最多的一句」時再講。
+    </aside>
+  </section>
+
+  <!-- 3 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="badge">03　第二輪</div>
+      <div class="pno">3 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="two3">
+        <div class="photo3 fragment" data-fragment-index="0">
+          <img src="圖/第3頁-四格分鏡-四格.png" alt="第二輪帶去的四格分鏡，第三格被打叉">
+        </div>
+
+        <div>
+          <div class="fragment" data-fragment-index="1">
+            <span class="lbl pink">同學說的</span>
+            <p class="quote" style="font-size:60px; line-height:1.35; margin:22px 0 0; white-space:nowrap;">「一開始可能會嚇到」</p>
+          </div>
+
+          <div class="fragment" data-fragment-index="1" style="margin-top:34px;">
+            <span class="lbl">我原本的設計</span>
+            <p class="idea">吹風機主動開機提醒</p>
+            <span class="stamp3 fragment" data-fragment-index="2">推翻</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出四格分鏡，再出他的原話，最後在第 3 格蓋「推翻」。
+      原話出處：W8 研究員手冊 第 4 步 問題三「不喜歡的：第 3 格（AI 做了什麼），打叉，對應原話『一開始可能會嚇到』」。
+      被推翻的想法：「吹風機主動開機提醒」；出處 W8 手冊 第 5 步「會不習慣的是：被 AI 監控個人作息，以及突然開機吹風提醒」。
+      第 2 格他也打了問號「它怎麼知道這些」，備著，老師若問再講。
+    </aside>
+  </section>
+
+  <!-- 4 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="badge">04　第三輪</div>
+      <div class="pno">4 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="two4">
+        <div class="grid4">
+          <div class="cell fragment" data-fragment-index="0"><img src="圖/第4頁-格1.png" alt="第 1 格：半夜 11 點癱在椅子上不想動"></div>
+          <div class="cell hot fragment" data-fragment-index="1"><img src="圖/第4頁-格2.png" alt="第 2 格：AI 亮著提醒"></div>
+          <div class="cell fragment" data-fragment-index="2"><img src="圖/第4頁-格3.png" alt="第 3 格：專用順髮速乾吹頭"></div>
+          <div class="cell fragment" data-fragment-index="3"><img src="圖/第4頁-格4.png" alt="第 4 格：快速吹乾，不濕著頭睡"></div>
+        </div>
+
+        <div>
+          <div class="fragment" data-fragment-index="1">
+            <span class="lbl pink">他聽完第一句說</span>
+            <p class="q4">「如果會主動提醒我什麼時候該吹頭髮，還滿方便的。」</p>
+          </div>
+
+          <div class="diff4 fragment" data-fragment-index="4">
+            <span class="lbl">差最多的一列</span>
+            <p class="idea">「有點有人在關心的感覺。」</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：四格一格一格出，出到第 2 格（AI 亮著提醒那一格）時，他的第一句話跟著出；最後出「差最多的一列」。
+      上台時先替 AI 開口（W9 手冊 第 4 步 問題一）：「今天還沒吹頭髮，是還沒洗還是今天不洗了？」
+      他的第一句（W9 手冊 第 4 步 問題二）：「如果會主動提醒我什麼時候該吹頭髮，還滿方便的。」
+      差最多的一列（W9 手冊 第 8 步、最後一頁）：情感與界線——「有點有人在關心的感覺。」
+      四格是從 `圖/第4頁-他的一天.png` 裁下來的，原圖沒動。
+    </aside>
+  </section>
+
+  <!-- 5 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="badge">05　說清楚</div>
+      <div class="pno">5 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="q3row">
+        <div class="qcard fragment" data-fragment-index="0">
+          <span class="qn">第一輪</span>
+          <p>「吹到一半它突然<br>自己停掉，燙得要命」</p>
+        </div>
+        <div class="qcard fragment" data-fragment-index="1">
+          <span class="qn">第二輪</span>
+          <p>「吹乾要很久」</p>
+        </div>
+        <div class="qcard fragment" data-fragment-index="2">
+          <span class="qn">第三輪</span>
+          <p>「一整天好累，洗完澡<br>好懶得吹頭髮」</p>
+        </div>
+      </div>
+
+      <div class="ins fragment" data-fragment-index="3">
+        <span class="lbl">洞見</span>
+        <p>他其實是希望，早上能又快又好地出門，晚上能趕快吹乾去睡；因為吹頭髮過程繁瑣耗時，<span class="hl">是一種消耗</span>。</p>
+      </div>
+
+      <div class="hmw fragment" data-fragment-index="4">
+        <p>我們可以怎麼簡化吹頭髮的繁瑣步驟與耗時，<br>讓他能在極短時間內輕鬆搞定髮型，自信地出門？</p>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁 25 秒。三輪各一句原話先出，再出洞見，最後出「我們可以怎麼」。
+      第一輪原話：W7 設計開發報告 一。
+      第二輪原話：W8 研究員手冊 第 3 步原文是「用吹得要很久，除非吹風機頭街專門吹直的工具，不過我家沒有」；他說重點是吹乾要很久，畫面上照他的寫「吹乾要很久」，這幾個字和手冊不完全一樣。
+      上台想補的話：同一輪早上 07:00「早上洗完臉、整理頭髮，使用吹風機吹整瀏海，有點趕時間，希望快點整理好。」
+      第三輪原話：W9 研究員手冊 第 2 步，他畫的一天上寫的「晚上11:00，一整天好累，洗完澡好懶得吹頭髮」。
+      洞見出處：W9 手冊 第 6 步 問題一，他自己改寫的那一句（手冊原文「出們」，簡報改成「出門」）。
+      「我們可以怎麼」出處：W9 手冊 第 6 步 問題二，一字未改。
+    </aside>
+  </section>
+
+  <!-- 6 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="badge">06　回頭看</div>
+      <div class="pno">6 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="roles">
+        <div class="rrow fragment" data-fragment-index="0">
+          <div class="rname">夢想家</div>
+          <div class="rbody">
+            <p>我會從使用者描繪的日常困境中，找出他嘴上沒直接說出的深層情感與處境需求。</p>
+          </div>
+        </div>
+
+        <div class="rrow fragment" data-fragment-index="1">
+          <div class="rname">設計師</div>
+          <div class="rbody">
+            <p>我會根據使用者的真實反應與生活習慣，調整 AI 開口時機、對話腳本與沉默邊界。</p>
+          </div>
+        </div>
+
+        <div class="rrow fragment" data-fragment-index="2">
+          <div class="rname">工匠</div>
+          <div class="rbody">
+            <p>我會把想法做成看得見的東西：畫出原型、寫出它會做的三件事，再請人真的拿起來試。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁 25 秒。夢想家、設計師、工匠一個一個出。
+      小字（證據）他要求拿掉，上台口頭講：夢想家看第三輪「有點有人在關心的感覺」；設計師看第二輪「一開始可能會嚇到」→ 改成拿起時柔和提示；工匠看第一輪原型與小安試用（W7 設計開發報告 四、五）。
+      夢想家、設計師的句子是 W9 手冊最後一頁他自己寫的（夢想家這句他 11/30 把「看穿」改成「找出」）；工匠那句是我依他第一輪做的事寫的草稿，等他確認或改。
+      W9 手冊最後一頁三個證據原本都在第三輪，手冊第 158 行要求三個證據來自不同的輪，所以口頭講的時候照上面配。
+    </aside>
+  </section>
+
+  <!-- 7 之一：上一版 -->
+  <section class="pg" data-auto-animate data-auto-animate-duration="0.9">
+    <div class="hd">
+      <div class="badge">07　回頭修改</div>
+      <div class="pno">7 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="two7">
+        <div class="grid7">
+          <div class="cell7" data-id="c1"><img src="圖/第7頁-舊1.png" alt="第 1 格"></div>
+          <div class="cell7" data-id="c2"><img src="圖/第7頁-舊2.png" alt="第 2 格：AI 主動亮著提醒"></div>
+          <div class="cell7" data-id="c3"><img src="圖/第7頁-舊3.png" alt="第 3 格"></div>
+          <div class="cell7" data-id="c4"><img src="圖/第7頁-舊4.png" alt="第 4 格"></div>
+        </div>
+
+        <div>
+          <span class="lbl">上一版</span>
+          <p class="reason" style="font-size:38px; color:var(--dim);">四格分鏡，先看一遍。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁是第 7 頁的前半：先出上一版四格分鏡。按下一頁，第 2 格會直接變成新的一格（Auto-Animate）。
+      上一版四格：W8 研究員手冊第 3 頁下半，裁自 `圖/第3頁-四格分鏡.png`。
+    </aside>
+  </section>
+
+  <!-- 7 之二：改一格 + 下一步 -->
+  <section class="pg" data-auto-animate data-auto-animate-duration="0.9">
+    <div class="hd">
+      <div class="badge">07　回頭修改</div>
+      <div class="pno">7 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="two7">
+        <div class="grid7">
+          <div class="cell7" data-id="c1"><img src="圖/第7頁-舊1.png" alt="第 1 格"></div>
+          <div class="cell7" data-id="c2"><img src="圖/第7頁-舊2.png" alt="第 2 格"></div>
+          <div class="cell7 new" data-id="c3"><img src="圖/第4頁-格3.png" alt="第 3 格改成：專用順髮速乾吹頭，不用自己換"></div>
+          <div class="cell7" data-id="c4"><img src="圖/第7頁-舊4.png" alt="第 4 格"></div>
+        </div>
+
+        <div>
+          <span class="lbl pink">為什麼改這一格</span>
+          <p class="reason">「不用自己換很方便」</p>
+        </div>
+      </div>
+
+      <div class="hmw step">
+        <p style="font-size:36px;">下一步：保留極簡問候與自動氣流切換，去除非必要追問。改變提醒載體，並嚴格避開特定休息與洗澡時段，做到不打擾。</p>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁 25 秒。上一頁的四格滑到這一頁，第 3 格從上一版的「吹風提醒該吹頭髮」（被打叉）變成「專用順髮速乾吹頭，不用自己換」（被圈），其他三格不動。
+      為什麼改第 3 格：他的原話「不用自己換很方便」（W9 手冊 第 5 步、四欄對照表）。上一版第 3 格是這個人被嚇到的地方，新版把 AI 要做的事換成不用自己換吹頭、自動調風量溫度。
+      下一步出處：他 W9 六頁簡報第 6 頁，一字未改。
+      這一頁拆成兩張，頁碼都寫 7 / 7，這樣 Auto-Animate 才有前後兩頁可以變形。
+    </aside>
+  </section>
+
+</div></div>
+<script src="reveal/dist/reveal.js"></script>
+<script src="reveal/dist/plugin/notes.js"></script>
+<script>
+  if (location.search.indexOf('all') >= 0) document.documentElement.classList.add('show-all');
+  // 檢查用：?p=2 只留第 2 頁，方便截圖看單頁
+  var only = (location.search.match(/[?&]p=(\d+)/) || [])[1];
+  if (only) {
+    document.querySelectorAll('.slides > section.pg').forEach(function(s,i){ if (i+1 !== +only) s.remove(); });
+  }
+  Reveal.initialize({
+    width:1600, height:900, margin:0, hash:true,
+    center:false, controls:false, progress:false,
+    transition:'fade', transitionSpeed:'fast',
+    autoAnimateDuration:0.9, autoAnimateEasing:'cubic-bezier(.6,.05,.2,1)',
+    plugins:[RevealNotes]
+  });
+</script>
+</body>
+</html>
